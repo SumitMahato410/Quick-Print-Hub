@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="user.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         NAVBAR — Upar wali sticky strip
+         Left: App naam | Right: Student naam + Logout
+         ============================================================ -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h2>🖨️ QuickPrint Hub</h2>
+        </div>
+        <div class="nav-profile">
+            <!-- JS se yahan student ka naam aayega -->
+            <span id="userNameDisplay">Welcome, Student</span>
+            <button class="btn-outline" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+ 
+ 
+    <!-- ============================================================
+         MAIN DASHBOARD — 2 sections side by side
+         Left:  Queue status + File upload
+         Right: Cart settings + Payment
+         ============================================================ -->
+    <main class="dashboard-container">
+ 
+ 
+        <!-- LEFT SECTION -->
+        <section class="config-section">
+ 
+            <!-- Live Queue Card — Kitne orders pehle hain, kitna wait -->
+            <div class="card queue-status-card">
+                <h3>📊 Live Print Queue</h3>
+                <div class="status-details">
+                    <div class="status-item">
+                        <span class="label">Orders before you:</span>
+                        <span class="value highlight" id="queueCount">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Estimated Wait:</span>
+                        <span class="value" id="waitTime">0 Mins</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Upload Card — Files select karo -->
+            <div class="card upload-card">
+                <h3>📁 Upload Documents</h3>
+                <div class="upload-area" id="dropZone">
+                    <p>Drag & Drop your files here or</p>
+                    <!-- File input hidden hai, neeche wala button click karo toh khulega -->
+                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple hidden>
+                    <button class="btn-secondary" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                    <p class="file-limits">PDF pages will be counted automatically.</p>
+                </div>
+            </div>
+ 
+        </section>
+ 
+ 
+        <!-- RIGHT SECTION -->
+        <section class="summary-section">
+ 
+            <div class="card cart-card">
+                <h3>🛒 Config & Checkout</h3>
+ 
+                <!-- Cart items yahan JS se dynamically add honge -->
+                <div id="cartItemsContainer" class="cart-items">
+                    <div class="empty-cart-msg">Upload files to see settings and live price here.</div>
+                </div>
+ 
+                <!-- Total amount -->
+                <div class="price-summary">
+                    <div class="summary-row total-row">
+                        <span>Total Amount:</span>
+                        <span id="totalPrice">₹0.00</span>
+                    </div>
+                </div>
+ 
+                <hr class="divider">
+ 
+                <!-- Payment section -->
+                <div class="checkout-actions">
+                    <div class="notification-info">
+                        <p class="help-text">✅ WhatsApp updates will be sent to your registered number.</p>
+                    </div>
+                    <!-- Cart khali hone pe disabled rahega (JS se enable hoga) -->
+                    <button class="btn-success w-100" id="payNowBtn" onclick="processPayment()" disabled>
+                        Pay Securely & Confirm 💳
+                    </button>
+                    <p class="secure-note">⚠️ Note: If not collected within 24 hours, order will be rejected. No refunds.</p>
+                </div>
+            </div>
+ 
+        </section>
+ 
+    </main>
+ 
+ 
+    <!-- ============================================================
+         SUCCESS MODAL — Payment ke baad dikhne wala popup
+         Default mein hidden hai, JS se visible hoga
+         ============================================================ -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content text-center">
+            <div class="success-icon">✅</div>
+            <h2>Payment Successful!</h2>
+            <p>Your Order Serial Number is:</p>
+            <!-- JS se order number aayega -->
+            <h1 class="order-number" id="displayOrderNumber">#0000</h1>
+            <!-- JS se ready time calculate hogi -->
+            <p class="ready-time">Collect your printout at: <strong id="displayReadyTime">--:--</strong></p>
+            <p class="warning-text">Show this serial number at the shop counter.</p>
+            <button class="btn-primary" onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+ 
+ 
+    <!-- ============================================================
+         SCRIPTS — Sabse neeche load hote hain
+         1. PDF.js: PDF pages count karne ke liye (CDN se)
+         2. user.js: Is page ka pura logic
+         ============================================================ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="user.js"></script>
+
+</body>
+</html>
