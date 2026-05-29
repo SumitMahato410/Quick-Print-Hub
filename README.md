@@ -1,4 +1,4 @@
-# 🖨️ QuickPrint Hub
+# 🖨️ Quick Print Hub
 QuickPrint Hub is a smart campus print-shop management system designed to eliminate queues and save time for students and shopkeepers.
 
 
